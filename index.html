@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#160f29">
+  <title>Sheru's Billionaire Dream Mall 👑</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand"><span class="crown">👑</span><div><b>SHERU'S DREAM MALL</b><small>BILLIONAIRE TYCOON</small></div></div>
+      <div class="top-stats">
+        <div class="stat-chip">🪙 <b id="coins">500</b></div>
+        <div class="stat-chip">😊 <b id="happiness">65%</b></div>
+        <button class="icon-btn" id="soundBtn" title="Toggle sound">🔊</button>
+        <button class="icon-btn" id="saveBtn" title="Save game">💾</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="game-column">
+        <div class="scene-wrap">
+          <canvas id="gameCanvas" width="1000" height="650" aria-label="Isometric shopping mall game"></canvas>
+          <div class="scene-hud">
+            <span id="floorLabel">FLOOR 1 · FASHION WORLD</span>
+            <span id="customerCount">Customers: 0</span>
+          </div>
+          <div class="scene-toast" id="toast" aria-live="polite">Welcome, Sheru Bhai! Your mall empire starts here.</div>
+          <div class="scene-buttons">
+            <button id="zoomBtn">🔍 Zoom</button>
+            <button id="overviewBtn">🏙️ Overview</button>
+          </div>
+        </div>
+
+        <div class="mobile-controls">
+          <div class="dpad" aria-label="Movement controls">
+            <button class="pad up" data-move="up">▲</button>
+            <button class="pad left" data-move="left">◀</button>
+            <button class="pad down" data-move="down">▼</button>
+            <button class="pad right" data-move="right">▶</button>
+          </div>
+          <div class="mobile-actions">
+            <button class="primary" id="interactBtn">🤝 INTERACT</button>
+            <button id="runBtn">🏃 RUN: OFF</button>
+          </div>
+        </div>
+        <p class="hint">Desktop: WASD / Arrow keys to move · Space to interact · Shift to run. Mobile: use the direction buttons.</p>
+
+        <nav class="floor-nav" id="floorNav" aria-label="Mall floors"></nav>
+      </section>
+
+      <aside class="side-column">
+        <section class="card sheru-card">
+          <div class="sheru-avatar">🦁</div>
+          <div><b>SHERU BHAI</b><small>MALL OWNER · LEVEL <span id="ownerLevel">1</span></small></div>
+          <div class="owner-tag">CEO 👑</div>
+        </section>
+
+        <section class="card">
+          <div class="section-title"><span>📊 MALL OVERVIEW</span><span class="live-dot">LIVE</span></div>
+          <div class="overview-grid">
+            <div><small>Customers served</small><b id="served">0</b></div>
+            <div><small>Shops owned</small><b id="shopCount">1 / 20</b></div>
+            <div><small>Lifetime earnings</small><b id="earned">0</b></div>
+            <div><small>Daily income</small><b id="dailyIncome">0</b></div>
+          </div>
+          <div class="happiness-row"><span>Customer happiness</span><b id="happyText">65%</b></div>
+          <div class="progress"><span id="happyBar" style="width:65%"></span></div>
+        </section>
+
+        <section class="card">
+          <div class="tabs">
+            <button class="tab active" data-tab="shops">🏬 Shops</button>
+            <button class="tab" data-tab="missions">🎯 Missions</button>
+            <button class="tab" data-tab="wallet">💰 Wallet</button>
+            <button class="tab" data-tab="events">🎉 Events</button>
+          </div>
+          <div id="tabContent" class="tab-content"></div>
+        </section>
+
+        <section class="card quick-actions">
+          <button id="dailyBtn" class="reward-btn">🎁 Daily reward</button>
+          <button id="decorateBtn">✨ Mall decoration · 100</button>
+          <button id="helpBtn">❔ How to play</button>
+        </section>
+      </aside>
+    </main>
+
+    <div class="modal-backdrop hidden" id="modal">
+      <div class="modal">
+        <button class="modal-close" id="modalClose">✕</button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+    <footer>Original browser game prototype · Progress is saved locally on this device.</footer>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
